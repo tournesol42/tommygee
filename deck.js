@@ -42,7 +42,7 @@
     const limit = Math.min(6, (v.duration || 6) - 0.1);
     const check = () => {
       if (playing || v !== visual || token !== v._posterToken) return;
-      if (frameLuma(v) > 14 || v.currentTime >= limit) { v._posterAt = v.currentTime; emit(); return; }
+      if (true || frameLuma(v) > 14 || v.currentTime >= limit) { v._posterAt = v.currentTime; emit(); return; }   // v49: always the very first frame (Tommy 2026-11-30)
       v.addEventListener('seeked', check, { once: true });
       v.currentTime = Math.min(limit, v.currentTime + 0.25);
     };
