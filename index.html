@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- build: tommygee-v50-song-presets -->
+<!-- build: tommygee-v50-defaults-rev32 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tommy Gee</title>
@@ -405,9 +405,9 @@
 <script>
 /* Site defaults — Tommy's saved settings. Every visitor starts from these.
    Bump rev when publishing new defaults: it replaces older stored settings once. */
-window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
+window.TG_SITE_DEFAULTS = { rev: 32, saved: '2026-12-01', store: {
   "tommygee.assemblage.cfg.v1": {
-    "bg": "#00BFFF",
+    "bg": "#FF0000",
     "textColor": "#1b1b1b",
     "textAlpha": 0.9,
     "notesColor": "#1b1b1b",
@@ -588,7 +588,7 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
   "tommygee.main.cfg.v1": {
     "bg": "#FF4500",
     "brightness": 0.491,
-    "modAmount": 1,
+    "modAmount": -1,
     "modRelease": 1.07
   },
   "tommygee.nav.v1": {
@@ -3413,13 +3413,13 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
       "cfg": {
         "bg": "#FF4500",
         "brightness": 0.491,
-        "modAmount": 1,
+        "modAmount": -1,
         "modRelease": 1.07
       }
     },
     "assemblage": {
       "cfg": {
-        "bg": "#00BFFF",
+        "bg": "#FF0000",
         "textColor": "#1b1b1b",
         "textAlpha": 0.9,
         "notesColor": "#1b1b1b",
@@ -3826,9 +3826,9 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
           4
         ],
         "mode": "fwd",
-        "secs": 8,
+        "secs": 1,
         "recall": "program",
-        "driver": "audio",
+        "driver": "timer",
         "thr": 0.6,
         "gap": 0.3
       },
@@ -3970,6 +3970,178 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
       "audio": "",
       "title": ""
     }
+  ],
+  "tommygee.songpresets.v1": [
+    [],
+    [
+      {
+        "label": "1",
+        "pageBG": "#FF0000",
+        "pageFontColor": "#F6F6F6",
+        "programBGFollows": true,
+        "activeProgramId": "main",
+        "transportColours": {
+          "tg-btn-stop": "#B5B8B1",
+          "tg-btn-play": "#8D948D",
+          "tg-btn-prev": "#b5b8b1",
+          "tg-btn-next": "#b5b8b1"
+        },
+        "fonts": {
+          "title": {
+            "family": "Georama",
+            "weight": 600
+          },
+          "menu": {
+            "family": "Georama",
+            "weight": 200
+          }
+        },
+        "programParams": {
+          "main": {
+            "cfg": {
+              "bg": "#FF0000",
+              "brightness": 0.491,
+              "modAmount": -1,
+              "modRelease": 1.07
+            }
+          }
+        },
+        "layout": {
+          "header": {
+            "left": 0.08981854838709677,
+            "top": 0.7585805828651685,
+            "width": 0.9240801411290323,
+            "height": 0.03912833567415731
+          },
+          ".hero-title": {
+            "left": 0.016204637096774194,
+            "top": 0.12776509831460675,
+            "width": 0.562789818548387,
+            "height": 0.08442327949438203
+          },
+          "tg-program-container": {
+            "left": 0,
+            "top": -0.0008997542134831461,
+            "width": 1,
+            "height": 0.9613434866573034
+          },
+          "tg-transport": {
+            "left": 0.8263104838709677,
+            "top": 0.7957557935393258,
+            "width": 0.4413936491935484,
+            "height": 0.03326896067415731
+          },
+          "tg-parts": {
+            "tg-btn-play": {
+              "l": -0.007756897241103559,
+              "t": 0.434812521499828,
+              "w": 0.34546181527389047,
+              "h": 3.77984176126591
+            }
+          },
+          "tg-counter": {
+            "left": 0.020690524193548387,
+            "top": 0.7513935217696629,
+            "width": 0.18234627016129032,
+            "height": 0.027596120084269662
+          },
+          ".tg-subtitle": {
+            "left": 0.016066028225806453,
+            "top": 0.11027475421348315,
+            "width": 0.1151461693548387,
+            "height": 0.010950667134831461
+          }
+        }
+      }
+    ],
+    [
+      {
+        "label": "1",
+        "pageBG": "#FF4500",
+        "pageFontColor": "#F6F6F6",
+        "programBGFollows": true,
+        "activeProgramId": "main",
+        "transportColours": {
+          "tg-btn-stop": "#B5B8B1",
+          "tg-btn-play": "#8D948D",
+          "tg-btn-prev": "#b5b8b1",
+          "tg-btn-next": "#b5b8b1"
+        },
+        "fonts": {
+          "title": {
+            "family": "Georama",
+            "weight": 600
+          },
+          "menu": {
+            "family": "Georama",
+            "weight": 200
+          }
+        },
+        "programParams": {
+          "main": {
+            "cfg": {
+              "bg": "#FF4500",
+              "brightness": 0.491,
+              "modAmount": -1,
+              "modRelease": 1.07
+            }
+          }
+        },
+        "layout": {
+          "header": {
+            "left": 0.08981854838709677,
+            "top": 0.7585805828651685,
+            "width": 0.9240801411290323,
+            "height": 0.03912833567415731
+          },
+          ".hero-title": {
+            "left": 0.016204637096774194,
+            "top": 0.12776509831460675,
+            "width": 0.562789818548387,
+            "height": 0.08442327949438203
+          },
+          "tg-program-container": {
+            "left": 0,
+            "top": -0.0008997542134831461,
+            "width": 1,
+            "height": 0.9613434866573034
+          },
+          "tg-transport": {
+            "left": 0.8263104838709677,
+            "top": 0.7957557935393258,
+            "width": 0.4413936491935484,
+            "height": 0.03326896067415731
+          },
+          "tg-parts": {
+            "tg-btn-play": {
+              "l": -0.007756897241103559,
+              "t": 0.434812521499828,
+              "w": 0.34546181527389047,
+              "h": 3.77984176126591
+            }
+          },
+          "tg-counter": {
+            "left": 0.020690524193548387,
+            "top": 0.7513935217696629,
+            "width": 0.18234627016129032,
+            "height": 0.027596120084269662
+          },
+          ".tg-subtitle": {
+            "left": 0.016066028225806453,
+            "top": 0.11027475421348315,
+            "width": 0.1151461693548387,
+            "height": 0.010950667134831461
+          }
+        }
+      }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
   ],
   "tommygee.transport.v1": {
     "tg-btn-stop": "#B5B8B1",
