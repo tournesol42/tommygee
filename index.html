@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- build: tommygee-v49-first-frame -->
+<!-- build: tommygee-v50-song-presets -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tommy Gee</title>
@@ -85,7 +85,7 @@
   .tg-preset-slot.seq-now { background: #a0d2ec; color: #111; }
   .tg-preset-btns { display: flex; gap: 8px; flex-wrap: wrap; }
   /* preset sequencer window */
-  #tg-seq { position: fixed; right: 20px; bottom: 50vh; z-index: 102; width: 460px; background: rgba(10,10,10,0.92); border: 1px solid rgba(255,255,255,0.14); color: #ccc; font: 300 10px/1.4 Jost, "Helvetica Neue", sans-serif; letter-spacing: 0.08em; display: none; }
+  #tg-seq { position: fixed; right: 20px; bottom: 50vh; z-index: 102; width: 600px; background: rgba(10,10,10,0.92); border: 1px solid rgba(255,255,255,0.14); color: #ccc; font: 300 10px/1.4 Jost, "Helvetica Neue", sans-serif; letter-spacing: 0.08em; display: none; }
   #tg-seq.open { display: block; }
   #tg-seq-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: move; text-transform: uppercase; font-size: 9px; letter-spacing: 0.22em; color: #888; }
   #tg-seq-head span:last-child { cursor: pointer; }
@@ -96,6 +96,11 @@
   .tg-seq-tab.sel, .tg-seq-btn.on { border-color: #a0d2ec; color: #ddd; }
   .tg-seq-tab.playing { background: rgba(160,210,236,0.18); }
   .tg-seq-tab.has { color: #ddd; }
+  .tg-sp-slot { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.16); color: #555; font: 11px/1 Jost, sans-serif; cursor: pointer; user-select: none; }
+  .tg-sp-slot.filled { background: rgba(160,210,236,0.32); border: 1px solid rgba(160,210,236,0.7); color: #fff; cursor: grab; }
+  .tg-sp-slot:hover { background: rgba(255,255,255,0.12); color: #ddd; }
+  .tg-sp-slot.now { background: #a0d2ec; color: #111; }
+  .tg-sp-slot.flash { background: #fff; color: #000; }
   .tg-seq-chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); padding: 2px 5px; font-size: 9px; cursor: grab; }
   .tg-seq-chip.now { background: #a0d2ec; color: #111; }
   .tg-seq-chip b { font-weight: 300; color: #777; margin-left: 4px; cursor: pointer; }
@@ -268,13 +273,13 @@
       </div>
       <!-- PRESETS section -->
       <div class="tg-con-section">
-        <div class="tg-con-section-title">Presets</div>
-        <div class="tg-preset-grid" id="tg-preset-grid"></div>
+        <div class="tg-con-section-title">Presets — each song slot has its own (in the sequencer window)</div>
+        <div class="tg-preset-grid" id="tg-preset-grid" style="display:none"></div>
         <div class="tg-preset-btns">
-          <button id="tg-preset-export">Export JSON</button>
-          <button id="tg-preset-import">Import JSON</button>
-          <button id="tg-seq-toggle">Sequencer ▸</button>
-          <button id="tg-preset-clear-all">Clear all presets</button>
+          <button id="tg-preset-export" style="display:none">Export JSON</button>
+          <button id="tg-preset-import" style="display:none">Import JSON</button>
+          <button id="tg-seq-toggle">Presets + sequencer ▸</button>
+          <button id="tg-preset-clear-all" style="display:none">Clear all presets</button>
         </div>
         <!-- TODO: preset morph slider -->
       </div>
@@ -283,11 +288,11 @@
 
   <!-- preset sequencer window -->
   <div id="tg-seq">
-    <div id="tg-seq-head"><span>Preset sequencer</span><span id="tg-seq-close">close ×</span></div>
+    <div id="tg-seq-head"><span>Presets + sequencer</span><span id="tg-seq-close">close ×</span></div>
     <div id="tg-seq-body">
       <div class="tg-seq-row"><label>Song slot</label><div id="tg-seq-tabs" style="display:flex;gap:3px;flex-wrap:wrap"></div></div>
-      <div class="tg-seq-row"><label>Steps</label><div id="tg-seq-steps" style="display:flex;gap:3px;flex-wrap:wrap;flex:1;min-height:20px"></div></div>
-      <div class="tg-seq-row"><label></label><span class="hint">Alt+click a preset slot to add it · drag chips to reorder · × removes</span></div>
+      <div class="tg-seq-row"><label>Presets</label><div id="tg-seq-steps" style="display:flex;gap:4px;flex-wrap:wrap;flex:1;min-height:44px"></div></div>
+      <div class="tg-seq-row"><label></label><span class="hint">Shift+click = store current look · click = recall · Shift+Alt+click = delete · drag = reorder · preset 1 = opening look</span></div>
       <div class="tg-seq-row"><label>Direction</label>
         <button class="tg-seq-btn" data-mode="fwd">Forward</button>
         <button class="tg-seq-btn" data-mode="back">Backward</button>
@@ -308,7 +313,7 @@
         <button class="tg-seq-btn" id="tg-seq-run">Sequencer on</button>
         <button class="tg-seq-btn" id="tg-seq-prev">◂ step</button>
         <button class="tg-seq-btn" id="tg-seq-next">step ▸</button>
-        <button class="tg-seq-btn" id="tg-seq-clear">Clear steps</button>
+        <button class="tg-seq-btn" id="tg-seq-clear">Clear song presets</button>
       </div>
     </div>
   </div>
@@ -4204,6 +4209,7 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
 
   const presetGrid = document.getElementById('tg-preset-grid');
   function buildPresetGrid() {
+    if (!presetGrid || presetGrid.style.display === 'none') return;   // v50: global grid hidden
     presetGrid.innerHTML = '';
     presets.forEach((p, i) => {
       const slot = document.createElement('div');
@@ -4268,17 +4274,26 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
     try { const arr = JSON.parse(text); if (Array.isArray(arr)) { presets = arr.slice(0, N_PRESETS); while (presets.length < N_PRESETS) presets.push(null); savePresets(); buildPresetGrid(); } else alert('Invalid preset JSON: expected an array of preset slots'); } catch(e) { alert('Could not parse JSON'); }
   });
 
-  // ---- preset sequencer: one sequence per song slot ----
+  // ---- preset sequencer (v50): each song slot has its own presets (max 10) — the presets ARE the sequence ----
   (function () {
     const SEQ_KEY = 'tommygee.sequences.v1';
+    const SONGP_KEY = 'tommygee.songpresets.v1';
     const NS = (window.TGDeck && TGDeck.N) || 10;
+    const MAXP = 10, MINSHOW = 5;
     let st = {};
     try { st = JSON.parse(localStorage.getItem(SEQ_KEY)) || {}; } catch (e) {}
     st.run = st.run !== false;
     st.slots = Array.isArray(st.slots) ? st.slots : [];
     for (let i = 0; i < NS; i++) st.slots[i] = Object.assign({ steps: [], mode: 'fwd', secs: 8, recall: 'program', driver: 'timer', thr: 0.6, gap: 0.3 }, st.slots[i] || {});
     const save = () => { try { localStorage.setItem(SEQ_KEY, JSON.stringify(st)); } catch (e) {} };
-    let edit = (window.TGDeck && TGDeck.index) || 0;   // slot shown in the window
+    let sp = [];
+    try { sp = JSON.parse(localStorage.getItem(SONGP_KEY)) || []; } catch (e) {}
+    if (!Array.isArray(sp)) sp = [];
+    for (let i = 0; i < NS; i++) sp[i] = Array.isArray(sp[i]) ? sp[i].filter(Boolean).slice(0, MAXP) : [];
+    const saveSP = () => { try { localStorage.setItem(SONGP_KEY, JSON.stringify(sp)); } catch (e) {} };
+    const list = si => sp[si] || [];
+
+    let edit = (window.TGDeck && TGDeck.index) || 0;   // song shown in the window
     let pos = -1, timer = null, runningSlot = -1;
 
     const win = document.getElementById('tg-seq');
@@ -4288,7 +4303,7 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
     const runBtn = document.getElementById('tg-seq-run');
 
     function applyStep(slotIdx, k) {
-      const sq = st.slots[slotIdx], pi = sq.steps[k], p = presets[pi];
+      const sq = st.slots[slotIdx], p = list(slotIdx)[k];
       pos = k;
       if (p) {
         if (sq.recall === 'all') recallPreset(p);
@@ -4296,30 +4311,26 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
           if (p.activeProgramId !== activeProgramId) { switchProgram(p.activeProgramId); populateProgramSelect(); }
           const prm = p.programParams[p.activeProgramId];
           if (prm && activeProgram) activeProgram.setParams(prm);
-          if (p.pageBG) { applyPageBG(p.pageBG); syncBGUI(p.pageBG); }   // v48: background colour is part of the preset
+          if (p.pageBG) { applyPageBG(p.pageBG); syncBGUI(p.pageBG); }   // background colour is part of the preset (v48)
           else if (programBGFollows && activeProgram) activeProgram.setParams({ cfg: { bg: pageBG } });
         }
       }
       markNow();
     }
     function markNow() {
-      stepsEl.querySelectorAll('.tg-seq-chip').forEach((c, k) => c.classList.toggle('now', edit === runningSlot && k === pos));
-      markGrid();
+      stepsEl.querySelectorAll('.tg-sp-slot').forEach(c => c.classList.toggle('now', edit === runningSlot && +c.dataset.k === pos));
     }
-    function nextIndex(sq, dir) {
-      const n = sq.steps.length; if (!n) return -1;
+    function nextIndex(si, dir) {
+      const sq = st.slots[si], n = list(si).length; if (!n) return -1;
       if (pos < 0) return sq.mode === 'back' ? n - 1 : sq.mode === 'random' ? Math.floor(Math.random() * n) : 0;
       if (sq.mode === 'random' && dir === 0) { if (n === 1) return 0; let r; do { r = Math.floor(Math.random() * n); } while (r === pos); return r; }
       const d = dir !== 0 ? dir : (sq.mode === 'back' ? -1 : 1);
       return ((pos + d) % n + n) % n;
     }
     function step(dir) {
-      const si = (window.TGDeck && TGDeck.index) || 0;   // always the playing song's own sequence
+      const si = (window.TGDeck && TGDeck.index) || 0;   // always the playing song's own presets
       if (si !== runningSlot) pos = -1;
-      const sq = st.slots[si];
-      let k = nextIndex(sq, dir);
-      for (let tries = 0; k >= 0 && !presets[sq.steps[k]] && tries < sq.steps.length * 2; tries++) { pos = k; k = nextIndex(sq, dir); }   // skip empty preset slots
-      if (k >= 0 && !presets[sq.steps[k]]) k = -1;
+      const k = nextIndex(si, dir);
       if (k >= 0) { runningSlot = si; applyStep(si, k); }
       restartTimer();
     }
@@ -4327,7 +4338,7 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
     function restartTimer() {
       stopTimer();
       if (!st.run || !window.TGDeck || !TGDeck.playing) return;
-      const sq = st.slots[TGDeck.index]; if (!sq.steps.length || sq.driver === 'audio') return;
+      const si = TGDeck.index, sq = st.slots[si]; if (list(si).length < 2 || sq.driver === 'audio') return;
       timer = setInterval(() => step(0), Math.max(250, sq.secs * 1000));
     }
     // audio driver: a bass hit (< 50 Hz, auto-levelled) steps the sequence
@@ -4336,8 +4347,8 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
       requestAnimationFrame(audioTick);
       const dt = Math.min(0.1, (now - aPrevT) / 1000); aPrevT = now;
       if (!st.run || !window.TGDeck || !TGDeck.playing || !TGDeck.lowLevel) return;
-      const sq = st.slots[TGDeck.index];
-      if (sq.driver !== 'audio' || !sq.steps.length) return;
+      const si = TGDeck.index, sq = st.slots[si];
+      if (sq.driver !== 'audio' || list(si).length < 2) return;
       const lvl = TGDeck.lowLevel();
       aPeak = Math.max(lvl, aPeak * Math.exp(-dt / 8), 0.02);
       const r = lvl / aPeak;
@@ -4347,15 +4358,16 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
     }
     requestAnimationFrame(audioTick);
 
-    // follow the player: new song or play → start its sequence from the top; stop → halt
+    // follow the player: new song or play → start from preset 1; stop → halt; stopped track change → show preset 1
     let lastIdx = -1, lastPlaying = false;
     function onDeck() {
       if (!window.TGDeck) return;
       const idx = TGDeck.index, pl = TGDeck.playing;
       if (idx !== lastIdx || (pl && !lastPlaying)) {
         lastIdx = idx; pos = -1; runningSlot = idx;
-        if (st.run && pl && st.slots[idx].steps.length) step(0);
-        else if (!pl && window.TGSeq) TGSeq.cue();   // v48: scrolling to a song while stopped shows its first preset
+        if (pl && edit !== idx && win.classList.contains('open')) edit = idx;
+        if (st.run && pl && list(idx).length) step(0);
+        else if (!pl && window.TGSeq) TGSeq.cue();
         else render();
       }
       if (!pl) stopTimer(); else if (!timer) restartTimer();
@@ -4364,6 +4376,8 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
     }
     if (window.TGDeck) TGDeck.onChange(onDeck);
 
+    function flash(k) { const f = stepsEl.querySelector('.tg-sp-slot[data-k="' + k + '"]'); if (f) { f.classList.add('flash'); setTimeout(() => f.classList.remove('flash'), 180); } }
+
     // ---- window ----
     function render() {
       if (!win) return;
@@ -4371,31 +4385,41 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
       tabs.innerHTML = '';
       for (let i = 0; i < NS; i++) {
         const b = document.createElement('button');
-        b.className = 'tg-seq-tab' + (i === edit ? ' sel' : '') + (i === playIdx ? ' playing' : '') + (st.slots[i].steps.length ? ' has' : '');
+        b.className = 'tg-seq-tab' + (i === edit ? ' sel' : '') + (i === playIdx ? ' playing' : '') + (list(i).length ? ' has' : '');
         const t = window.TGDeck && TGDeck.slots[i] && TGDeck.slots[i].title;
         b.textContent = String(i + 1); b.title = t || ('Song slot ' + (i + 1));
         b.onclick = () => { edit = i; render(); };
         tabs.appendChild(b);
       }
-      const sq = st.slots[edit];
+      const L = list(edit), show = Math.min(MAXP, Math.max(MINSHOW, L.length + 1));
       stepsEl.innerHTML = '';
-      if (!sq.steps.length) { const h = document.createElement('span'); h.className = 'hint'; h.textContent = 'empty — Alt+click preset slots'; stepsEl.appendChild(h); }
-      sq.steps.forEach((pi, k) => {
-        const c = document.createElement('span');
-        c.className = 'tg-seq-chip' + (edit === runningSlot && k === pos ? ' now' : '');
-        c.textContent = String(pi + 1); c.draggable = true;
-        c.onclick = () => {
-          const playIdx = window.TGDeck ? TGDeck.index : 0;
+      for (let k = 0; k < show; k++) {
+        const p = L[k], c = document.createElement('div');
+        c.className = 'tg-sp-slot' + (p ? ' filled' : '') + (p && edit === runningSlot && k === pos ? ' now' : '');
+        c.dataset.k = k; c.textContent = String(k + 1);
+        c.title = p ? (k === 0 ? 'Opening look · ' : '') + 'Click = recall · Shift+click = overwrite · Shift+Alt+click = delete · drag = reorder' : 'Shift+click = store the current look here';
+        c.onclick = e => {
+          if (e.shiftKey && e.altKey) {
+            if (!p || !confirm('Delete preset ' + (k + 1) + ' of song ' + (edit + 1) + '?')) return;
+            L.splice(k, 1); if (edit === runningSlot) pos = -1; saveSP(); restartTimer(); render(); return;
+          }
+          if (e.shiftKey) {
+            const at = p ? k : L.length;   // an empty slot stores at the end (no gaps)
+            L[at] = capturePreset(String(at + 1)); sp[edit] = L; saveSP(); render(); flash(at); restartTimer(); return;
+          }
+          if (!p) return;
           if (edit === playIdx) { runningSlot = edit; applyStep(edit, k); restartTimer(); }
-          else { const p = presets[pi]; if (p) recallPreset(p); }   // other song: just preview that preset
+          else recallPreset(p);   // another song: just preview that preset
         };
-        c.ondragstart = e => e.dataTransfer.setData('text/plain', String(k));
-        c.ondragover = e => e.preventDefault();
-        c.ondrop = e => { e.preventDefault(); const from = +e.dataTransfer.getData('text/plain'); const [m] = sq.steps.splice(from, 1); sq.steps.splice(k, 0, m); save(); render(); };
-        const x = document.createElement('b'); x.textContent = '×';
-        x.onclick = e => { e.stopPropagation(); sq.steps.splice(k, 1); if (edit === runningSlot) pos = -1; save(); render(); };
-        c.appendChild(x); stepsEl.appendChild(c);
-      });
+        if (p) {
+          c.draggable = true;
+          c.ondragstart = e => e.dataTransfer.setData('text/plain', String(k));
+          c.ondragover = e => e.preventDefault();
+          c.ondrop = e => { e.preventDefault(); const from = +e.dataTransfer.getData('text/plain'); if (isNaN(from) || from === k) return; const [m] = L.splice(from, 1); L.splice(k, 0, m); if (edit === runningSlot) pos = -1; saveSP(); render(); };
+        }
+        stepsEl.appendChild(c);
+      }
+      const sq = st.slots[edit];
       win.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === sq.mode));
       win.querySelectorAll('[data-recall]').forEach(b => b.classList.toggle('on', b.dataset.recall === sq.recall));
       if (document.activeElement !== secsEl) secsEl.value = sq.secs;
@@ -4408,17 +4432,8 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
       document.getElementById('tg-seq-thr-v').textContent = (+sq.thr).toFixed(2);
       if (document.activeElement !== gapEl) gapEl.value = sq.gap;
       runBtn.classList.toggle('on', st.run); runBtn.textContent = st.run ? 'Sequencer on' : 'Sequencer off';
-      markGrid();
     }
-    function markGrid() {
-      const sq = st.slots[edit];
-      const now = (edit === runningSlot && pos >= 0) ? sq.steps[pos] : -1;
-      document.querySelectorAll('#tg-preset-grid .tg-preset-slot').forEach(el => {
-        const i = +el.dataset.i;
-        el.classList.toggle('seq-on', sq.steps.includes(i));
-        el.classList.toggle('seq-now', i === now);
-      });
-    }
+    function markGrid() {}   // old global grid is gone (v50)
     win.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.slots[edit].mode = b.dataset.mode; save(); render(); });
     win.querySelectorAll('[data-recall]').forEach(b => b.onclick = () => { st.slots[edit].recall = b.dataset.recall; save(); render(); });
     win.querySelectorAll('[data-driver]').forEach(b => b.onclick = () => { st.slots[edit].driver = b.dataset.driver; save(); restartTimer(); render(); });
@@ -4428,9 +4443,9 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
     runBtn.onclick = () => { st.run = !st.run; save(); if (st.run && window.TGDeck && TGDeck.playing) { pos = -1; runningSlot = TGDeck.index; step(0); } else stopTimer(); render(); };
     document.getElementById('tg-seq-prev').onclick = () => step(-1);
     document.getElementById('tg-seq-next').onclick = () => step(1);
-    document.getElementById('tg-seq-clear').onclick = () => { st.slots[edit].steps = []; if (edit === runningSlot) pos = -1; save(); restartTimer(); render(); };
+    document.getElementById('tg-seq-clear').onclick = () => { if (!list(edit).length || !confirm('Delete all presets of song ' + (edit + 1) + '?')) return; sp[edit] = []; if (edit === runningSlot) pos = -1; saveSP(); restartTimer(); render(); };
     const toggle = document.getElementById('tg-seq-toggle');
-    const setOpen = o => { win.classList.toggle('open', o); toggle.textContent = o ? 'Sequencer ▾' : 'Sequencer ▸'; if (o) { edit = window.TGDeck ? TGDeck.index : edit; render(); } };
+    const setOpen = o => { win.classList.toggle('open', o); toggle.textContent = o ? 'Presets + sequencer ▾' : 'Presets + sequencer ▸'; if (o) { edit = window.TGDeck ? TGDeck.index : edit; render(); } };
     toggle.onclick = () => setOpen(!win.classList.contains('open'));
     document.getElementById('tg-seq-close').onclick = () => setOpen(false);
     // drag window by its header
@@ -4442,18 +4457,17 @@ window.TG_SITE_DEFAULTS = { rev: 31, saved: '2026-11-30', store: {
     })();
 
     window.TGSeq = {
-      addStep(i) { if (!win.classList.contains('open')) setOpen(true); st.slots[edit].steps.push(i); save(); restartTimer(); render(); },
-      markGrid, step,
-      // show the current song's first sequence step before Play (page open)
+      addStep() {}, markGrid, step,
+      // show the current song's preset 1 before Play (page open / scrolling while stopped)
       cue() {
-        const si = (window.TGDeck && TGDeck.index) || 0, sq = st.slots[si];
-        if (!st.run || !sq || !sq.steps.length) return;
-        pos = -1; let k = nextIndex(sq, 0);
-        for (let t = 0; k >= 0 && !presets[sq.steps[k]] && t < sq.steps.length * 2; t++) { pos = k; k = nextIndex(sq, 0); }
-        if (k >= 0 && presets[sq.steps[k]]) { runningSlot = si; applyStep(si, k); }
-        pos = -1;   // Play still starts the sequence from the top
+        const si = (window.TGDeck && TGDeck.index) || 0;
+        if (!st.run || !list(si).length) { render(); return; }
+        runningSlot = si; applyStep(si, 0);
+        pos = -1;   // Play still starts from preset 1
+        render();
       },
       get state() { return JSON.parse(JSON.stringify(st)); },
+      get songPresets() { return JSON.parse(JSON.stringify(sp)); },
     };
     render();
   })();
